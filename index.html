@@ -358,6 +358,40 @@ const objets = [
 ];
 
 let current = 0;
+  // Afficher la vue d'ensemble
+function renderHome() {
+  document.getElementById('catalogue').style.display = 'block';
+  document.getElementById('detail').style.display = 'none';
+
+  const grille = document.getElementById('grille');
+
+  grille.innerHTML = objets.map((o, i) => `
+    <button class="outil-vignette" data-index="${i}">
+      <img src="${o.img}" alt="${o.nom}"
+           onerror="this.style.visibility='hidden'">
+      <div class="vignette-texte">
+        <div class="vignette-cat">${o.cat}</div>
+        <div class="vignette-nom">${o.nom}</div>
+      </div>
+    </button>
+  `).join('');
+
+  grille.querySelectorAll('.outil-vignette').forEach(bouton => {
+    bouton.addEventListener('click', () => {
+      current = Number(bouton.dataset.index);
+      document.getElementById('catalogue').style.display = 'none';
+      document.getElementById('detail').style.display = 'block';
+      renderCard();
+      window.scrollTo(0, 0);
+    });
+  });
+}
+
+// Retour à la vue d'ensemble
+document.getElementById('retour').addEventListener('click', () => {
+  renderHome();
+  window.scrollTo(0, 0);
+});
 
 function renderDots(){
   const dots = document.getElementById('dots');
