@@ -140,6 +140,109 @@ footer a{color:#9FE1CB;text-decoration:none;}
   background:#fff8f0;border-top:1px solid #f0e0c0;
   padding:.8rem 1rem;font-size:12px;color:#7a5500;text-align:center;line-height:1.6;
 }
+
+  /* PAGE CATALOGUE */
+.catalogue {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+
+.catalogue h2 {
+  font-family: 'Lora', serif;
+  color: #2d5357;
+  font-size: 1.5rem;
+  text-align: center;
+  margin-bottom: .5rem;
+}
+
+.catalogue-intro {
+  text-align: center;
+  color: #666;
+  font-size: 13px;
+  margin-bottom: 1.8rem;
+  line-height: 1.6;
+}
+
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px;
+}
+
+.outil-vignette {
+  background: white;
+  border: none;
+  border-radius: 14px;
+  overflow: hidden;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 2px 12px rgba(0,0,0,.07);
+  transition: transform .2s, box-shadow .2s;
+  color: #1c1c1a;
+  font-family: inherit;
+}
+
+.outil-vignette:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 5px 18px rgba(0,0,0,.13);
+}
+
+.outil-vignette img {
+  width: 100%;
+  height: 145px;
+  object-fit: cover;
+  display: block;
+  background: #f7f5ef;
+}
+
+.vignette-texte {
+  padding: 12px 14px 15px;
+}
+
+.vignette-cat {
+  color: #0a5240;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  margin-bottom: 5px;
+}
+
+.vignette-nom {
+  font-family: 'Lora', serif;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+/* BOUTON RETOUR */
+.back-btn {
+  display: block;
+  margin: 1rem auto;
+  padding: 9px 16px;
+  background: transparent;
+  border: 1px solid #0a5240;
+  color: #0a5240;
+  border-radius: 20px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.back-btn:hover {
+  background: #E1F5EE;
+}
+
+@media (max-width: 480px) {
+  .grille {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .outil-vignette img {
+    height: 115px;
+  }
+}
 </style>
 </head>
 <body>
@@ -153,17 +256,33 @@ footer a{color:#9FE1CB;text-decoration:none;}
   <p><strong>  gratuit - confidentiel - sans jugement </strong></p>
 </header>
 
-<div class="progress-bar-wrap"><div class="progress-bar" id="pbar"></div></div>
-
-<div class="nav-band">
-  <button class="nav-btn" id="prev" aria-label="Précédent">&#8592;</button>
-  <span><strong id="cur">1</strong> / <strong id="total"></strong></span>
-  <button class="nav-btn" id="next" aria-label="Suivant">&#8594;</button>
+<!-- VUE D'ENSEMBLE -->
+<div id="catalogue" class="catalogue">
+  <h2>Tous les outils disponibles</h2>
+  <p class="catalogue-intro">Sélectionnez un outil pour découvrir son utilité et les conseils associés.</p>
+  <div id="grille" class="grille"></div>
 </div>
 
-<div class="stage">
-  <div class="flashcard" id="card"></div>
-  <div class="dots" id="dots"></div>
+<!-- VUE DETAILLEE -->
+<div id="detail" style="display:none;">
+
+  <button class="back-btn" id="retour">← Tous les outils</button>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-bar" id="pbar"></div>
+  </div>
+
+  <div class="nav-band">
+    <button class="nav-btn" id="prev" aria-label="Précédent">&#8592;</button>
+    <span><strong id="cur">1</strong> / <strong id="total"></strong></span>
+    <button class="nav-btn" id="next" aria-label="Suivant">&#8594;</button>
+  </div>
+
+  <div class="stage">
+    <div class="flashcard" id="card"></div>
+    <div class="dots" id="dots"></div>
+  </div>
+
 </div>
 
 <div class="disclaimer">⚠️ Si vous avez des questions supplémentaires, n'hésitez pas à vous rapprocher d'un professionnel du centre.</div>
@@ -290,7 +409,7 @@ function renderCard(){
 document.getElementById('prev').addEventListener('click',()=>{if(current>0){current--;renderCard();}});
 document.getElementById('next').addEventListener('click',()=>{if(current<objets.length-1){current++;renderCard();}});
 
-renderCard();
+renderHome();
 </script>
 </body>
 </html>
